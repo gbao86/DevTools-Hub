@@ -19,7 +19,25 @@
     };
 
     // Current release version: tools matching this version automatically receive the "MỚI" badge
-    const CURRENT_VERSION = '0.6.0';
+    const CURRENT_VERSION = '0.7.1';
+
+    // Legacy hash aliases for consolidated All-in-One tools (backward compatibility)
+    const LEGACY_HASH_ALIASES = {
+        'base64-encodedecode': 'base64-studio-text-image',
+        'image-to-base64': 'base64-studio-text-image',
+        'hash-generator': 'hash-hmac-aes-crypto',
+        'hmac-aes-crypto': 'hash-hmac-aes-crypto',
+        'json-formatter': 'json-formatter-path-finder',
+        'json-path-finder': 'json-formatter-path-finder',
+        'table-generator': 'table-csvjsonsql-studio',
+        'csv-json-sql-converter': 'table-csvjsonsql-studio',
+        'uuid-generator': 'uuid-ulid-nanoid',
+        'ulid-uuid-v7-nanoid': 'uuid-ulid-nanoid',
+        'json-schema-generator': 'json-to-ts-schema',
+        'json-to-typescript': 'json-to-ts-schema',
+        'string-case-converter': 'string-case-slugify',
+        'slugify-text-sanitizer': 'string-case-slugify',
+    };
 
     function isNewTool(tool) {
         if (!tool) return false;
@@ -536,7 +554,8 @@
 
     // --- Handle URL Route ---
     function handleRoute() {
-        const hash = window.location.hash.slice(1);
+        const rawHash = window.location.hash.slice(1);
+        const hash = LEGACY_HASH_ALIASES[rawHash] || rawHash;
         if (hash) {
             const tool = tools.find(t => toSlug(t.name) === hash);
             if (tool) {

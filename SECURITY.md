@@ -18,7 +18,7 @@ We actively support and maintain the latest release branch on `main`.
 
 | Version | Supported | Status |
 |:---|:---:|:---|
-| `0.6.x` (current) | ✅ | Fully supported (Active security patches) |
+| `0.7.1` / `0.7.x` (current) | ✅ | Fully supported (Active security patches) |
 | `< 0.6.0` | ❌ | End of Life (Please upgrade to latest) |
 
 ---

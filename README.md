@@ -4,7 +4,7 @@
 
 # All your dev tools. One tab. Zero BS.
 
-### No servers. No sign-ups. No ads. Just 50 tools that work *instantly*.
+### No servers. No sign-ups. No ads. Just 51 tools that work *instantly*.
 
 <br/>
 
@@ -16,7 +16,7 @@
 [![Made with JS](https://img.shields.io/badge/Made_with-JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![100% Offline](https://img.shields.io/badge/100%25-Offline-10b981?style=flat-square)](#-privacy--security)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-ZERO-ef4444?style=flat-square)](#-tech-stack)
-[![50 Tools](https://img.shields.io/badge/Tools-50-a855f7?style=flat-square)](#-the-toolbox)
+[![51 Tools](https://img.shields.io/badge/Tools-51-a855f7?style=flat-square)](#-the-toolbox)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-22c55e?style=flat-square)](CONTRIBUTING.md)
 
 <br/>
@@ -74,37 +74,34 @@ Pure HTML/CSS/JS. No React, no build step, no `node_modules` black hole.
 
 ---
 
-## 🛠️ The Toolbox — 50 Tools, 8 Categories
+## 🛠️ The Toolbox — 51 Tools, 8 Categories
 
 <details open>
-<summary><b>🔐 Encode / Decode</b> — 6 tools</summary>
+<summary><b>🔐 Encode / Decode</b> — 5 tools</summary>
 <br/>
 
 | Tool | What it does |
 |:--|:--|
-| 🔐 **Base64 Encode/Decode** | Full UTF‑8 Unicode support + URL‑safe mode |
+| 🔐 **Base64 Studio (Text & Image)** | ✨ UTF‑8 Text ↔ Base64 (URL‑safe), Image → Data URL/CSS/HTML/MD & Base64 → Image |
 | 🔗 **URL Encode/Decode** | Encode/decode components, parse query strings |
-| 🔑 **Hash Generator** | MD5 · SHA‑1 · SHA‑256 · SHA‑512 |
+| 🔒 **Hash, HMAC & AES Crypto** | ✨ MD5/SHA‑1/256/512, File Checksum, HMAC (SHA‑256/384/512) & AES‑256‑GCM Crypto |
 | 🎫 **JWT Decoder** | Inspect header, payload, expiration at a glance |
 | 🔗 **HTML Entity Encoder/Decoder** | Named, numeric & hex formats |
-| 🔄 **Image → Base64** | Drag & drop → Data URL, CSS, HTML, or Markdown output |
 
 </details>
 
 <details>
-<summary><b>📋 Formatter</b> — 8 tools</summary>
+<summary><b>📋 Formatter</b> — 6 tools</summary>
 <br/>
 
 | Tool | What it does |
 |:--|:--|
-| 📋 **JSON Formatter** | Format, validate, minify, tree‑view |
-| 📋 **JSON Path Finder** | Click any key in the tree to copy its JSONPath |
+| 📋 **JSON Formatter & Path Finder** | ✨ Format, validate, minify & interactive Tree View — click any key to copy JSONPath / JS |
 | ✨ **SQL Formatter** | Beautify/minify with keyword‑casing options |
 | 📖 **Markdown Preview** | Live editor, instant render |
 | ✨ **Code Snippet Beautifier** | Carbon‑style screenshots — 6 themes, 14 languages, PNG export |
 | ✨ **.env Viewer** | Parse `.env` into a table, auto‑detect types, mask secrets |
-| 📋 **Table Generator** | 🆕 GUI editor → Markdown, HTML, CSV, JSON export |
-| 📐 **JSON Schema Generator** | 🆕 Infer & generate JSON Schema (Draft-07/2020-12) + interactive validator |
+| 📋 **Table & CSV/JSON/SQL Studio** | ✨ Visual GUI Table Editor + bidirectional CSV/TSV ↔ JSON ↔ SQL INSERT & Markdown/HTML |
 
 </details>
 
@@ -115,7 +112,7 @@ Pure HTML/CSS/JS. No React, no build step, no `node_modules` black hole.
 | Tool | What it does |
 |:--|:--|
 | 📱 **QR Code Generator & Scanner** | URL / Wi‑Fi / vCard, custom colors, PNG/SVG export + decode |
-| 🆔 **UUID Generator** | Bulk v4 UUIDs |
+| 🆔 **UUID / ULID / NanoID** | ✨ Bulk UUID v4, UUID v7, ULID, NanoID & MongoDB ObjectId + ID Timestamp Inspector |
 | 🔑 **Password Generator** | Cryptographically secure + entropy meter |
 | 🎨 **CSS Gradient Generator** | Visual builder, linear/radial/conic, presets |
 | 📝 **Lorem Ipsum** | Paragraphs, sentences, or words |
@@ -125,7 +122,7 @@ Pure HTML/CSS/JS. No React, no build step, no `node_modules` black hole.
 </details>
 
 <details>
-<summary><b>🔀 Converter</b> — 12 tools</summary>
+<summary><b>🔀 Converter</b> — 14 tools</summary>
 <br/>
 
 | Tool | What it does |
@@ -138,15 +135,17 @@ Pure HTML/CSS/JS. No React, no build step, no `node_modules` black hole.
 | ⏰ **Cron Expression Parser** | Next‑run preview + visual builder |
 | 🔐 **Chmod Calculator** | Numeric ↔ symbolic, interactive calculator & command builder |
 | 🔀 **cURL Converter** | → JavaScript (fetch/axios), Python, Go, PHP |
-| 🔀 **JSON to TypeScript** | Auto‑generate interfaces/types from JSON |
+| 📐 **JSON to TS & Schema** | ✨ Generate TypeScript `interface`/`type`, JSON Schema (Draft‑07/2020‑12) & validator |
 | 🔀 **HTML to JSX** | Convert HTML → React JSX with all attribute mappings |
 | 🎨 **Image Compressor** | Resize, compress, convert format — 100% client‑side |
-| 🎨 **SVG Optimizer & Converter** | 🆕 Clean/minify SVGs → React JSX, CSS Background, Data URI |
+| 🎨 **SVG Optimizer & Converter** | Clean/minify SVGs → React JSX, CSS Background, Data URI |
+| 🌐 **IPv4 Subnet Calculator** | 🆕 IPv4/CIDR range, netmask, wildcard, 32‑bit binary & subnet splitter |
+| ⚙️ **Docker Run ↔ Compose** | 🆕 Convert `docker run` CLI ↔ `docker-compose.yml` + stack presets |
 
 </details>
 
 <details>
-<summary><b>🔤 Text</b> — 5 tools</summary>
+<summary><b>🔤 Text</b> — 4 tools</summary>
 <br/>
 
 | Tool | What it does |
@@ -154,13 +153,12 @@ Pure HTML/CSS/JS. No React, no build step, no `node_modules` black hole.
 | 🧪 **Regex Tester** | Test, replace, explain, cheatsheet |
 | 🔍 **Diff Checker** | LCS‑based side‑by‑side comparison |
 | 🔢 **Text Counter** | Words, characters, sentences, paragraphs |
-| 📝 **String Case Converter** | 13 formats — camelCase, snake_case, kebab‑case & more |
-| 📝 **Slugify / Text Sanitizer** | Text → URL slug with full Vietnamese support |
+| 📝 **String Case & Slugify** | ✨ 13 naming conventions (camelCase, snake_case, etc.) + Vietnamese URL Slug & Text Sanitizer |
 
 </details>
 
 <details>
-<summary><b>🌐 Web & Testing</b> — 8 tools</summary>
+<summary><b>🌐 Web & Testing</b> — 10 tools</summary>
 <br/>
 
 | Tool | What it does |
@@ -171,13 +169,15 @@ Pure HTML/CSS/JS. No React, no build step, no `node_modules` black hole.
 | 🔲 **CSS Grid Generator** | Visual CSS Grid builder |
 | 🎬 **CSS Animation Builder** | Keyframe animation creator with live preview |
 | 🌐 **API Tester** | Send requests, inspect responses/headers/timing |
-| ✨ **Glassmorphism Generator** | 🆕 Design frosted glass UI with live card preview & cross-browser CSS |
-| 🕵️ **User-Agent Parser** | 🆕 Parse & detect browser, OS, device, engine, and search bots |
+| ✨ **Glassmorphism Generator** | Design frosted glass UI with live card preview & cross-browser CSS |
+| 🕵️ **User-Agent Parser** | Parse & detect browser, OS, device, engine, and search bots |
+| 🎨 **CSS Clip-Path & Blob** | 🆕 Interactive draggable polygon clip‑path & organic 8‑point blob builder |
+| 🔐 **CSP & Security Headers** | 🆕 Visual Content‑Security‑Policy & HTTP headers → Nginx, Vercel, Apache |
 
 </details>
 
 <details>
-<summary><b>📚 Reference</b> — 4 tools</summary>
+<summary><b>📚 Reference</b> — 5 tools</summary>
 <br/>
 
 | Tool | What it does |
@@ -185,7 +185,8 @@ Pure HTML/CSS/JS. No React, no build step, no `node_modules` black hole.
 | 🌐 **HTTP Status Codes** | Full reference, searchable & filterable |
 | 📝 **ASCII / Unicode Table** | Character ↔ code point lookup |
 | 📝 **Keyboard Shortcuts** | VS Code, IntelliJ, Vim, Terminal, Git — searchable |
-| 🐙 **Git Command Builder** | 🆕 Interactive scenarios for undo, recovery, branch, stash, remote |
+| 🐙 **Git Command Builder** | Interactive scenarios for undo, recovery, branch, stash, remote |
+| 📁 **MIME Types & Magic Bytes** | 🆕 Content‑Type lookup, Hex signatures & offline file magic byte inspector |
 
 </details>
 
@@ -238,18 +239,19 @@ DevTools-Hub/
 ├── js/
 │   ├── app.js                 # Controller, command palette, routing
 │   ├── effects.js             # Spotlight glow, stagger observer, counters
-│   └── tools/                 # 50 self-contained, drop-in tool modules
-│       ├── json-formatter.js
-│       ├── json-path-finder.js
-│       ├── base64.js
-│       ├── regex-tester.js
-│       ├── curl-converter.js
-│       ├── api-tester.js
-│       ├── svg-optimizer-converter.js # NEW
-│       ├── user-agent-parser.js       # NEW
-│       ├── git-command-builder.js     # NEW
-│       ├── glassmorphism-generator.js # NEW
-│       ├── json-schema-generator.js   # NEW
+│   └── tools/                 # 51 self-contained, drop-in tool modules
+│       ├── json-formatter.js          # JSON Formatter & Path Finder Suite
+│       ├── base64.js                  # Base64 Studio (Text & Image)
+│       ├── hash-generator.js          # Hash, HMAC & AES Crypto Suite
+│       ├── table-generator.js         # Table & CSV/JSON/SQL Studio
+│       ├── uuid-generator.js          # UUID / ULID / NanoID Suite
+│       ├── json-schema-generator.js   # JSON to TS & Schema Suite
+│       ├── string-case-converter.js   # String Case & Slugify Suite
+│       ├── ipv4-subnet-calculator.js  # IPv4 Subnet Calculator
+│       ├── csp-security-headers.js    # CSP & Security Headers
+│       ├── docker-converter.js        # Docker Run ↔ Compose
+│       ├── css-clip-path-generator.js # CSS Clip-Path & Blob
+│       ├── mime-magic-bytes.js        # MIME Types & Magic Bytes
 │       └── ...  (39 more, see full list above)
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
@@ -262,7 +264,7 @@ DevTools-Hub/
 
 ## 🤝 Contributing
 
-We welcome contributions of all kinds! Whether you want to add tool #51, fix an edge-case bug, or polish UI/UX:
+We welcome contributions of all kinds! Whether you want to add tool #52, fix an edge-case bug, or polish UI/UX:
 
 - **Add a tool in < 5 minutes**: A new tool is just one modular file in `js/tools/` with zero build steps and zero configuration.
 - **Developer Guide**: Please check out our **[Contributing Guidelines (CONTRIBUTING.md)](CONTRIBUTING.md)** for architecture principles, the full tool template, CSS variables, and PR process.

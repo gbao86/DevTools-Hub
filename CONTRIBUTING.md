@@ -2,7 +2,7 @@
 
 First off, thank you for considering contributing to **DevTools Hub**! It's people like you who make DevTools Hub an exceptional, privacy-first toolkit for developers worldwide.
 
-Whether you're fixing a bug, polishing UI/UX, or adding tool #51, this guide will help you get started quickly and smoothly.
+Whether you're fixing a bug, polishing UI/UX, or adding tool #52, this guide will help you get started quickly and smoothly.
 
 ---
 
@@ -70,7 +70,7 @@ window.DevTools.push({
     name: 'My New Tool',
     icon: '🚀',
     category: 'Formatter', // Formatter | Converter | Generator | Encoders | Tester | Reference | Web
-    version: '0.6.0',      // Match the current release version
+    version: '0.7.1',      // Match the current release version
     description: 'Clear, concise description in Vietnamese explaining what the tool does',
 
     render(container) {

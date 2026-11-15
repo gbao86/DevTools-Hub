@@ -7,6 +7,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.7.1] - 2026-11-15
+
+### 🧩 All-in-One Tool Suite Consolidation (58 → 51 High-Density Tools)
+
+Consolidated 14 overlapping/fragmented tools into **7 cohesive All-in-One Studio Suites** to eliminate menu clutter, improve discoverability, and deliver a streamlined multi-tab workflow across Desktop, Tablet, and Mobile while preserving 100% of every feature.
+
+### Consolidated & Upgraded (7 Unified Suites)
+
+- **🆔 UUID / ULID / NanoID (`js/tools/uuid-generator.js`)**: Merged *UUID Generator* + *ULID / UUID v7 / NanoID* into a single ID Studio supporting **UUID v4**, **UUID v7**, **ULID**, **NanoID** (custom length & alphabet), and **MongoDB ObjectId**, with bulk generation, formatting toggles (hyphenless, uppercase, quotes, SQL list, JSON array), and an integrated **ID Timestamp Inspector**.
+- **📝 String Case & Slugify (`js/tools/string-case-converter.js`)**: Merged *String Case Converter* + *Slugify / Text Sanitizer* into a dual-mode text transformation suite featuring **13 programming case conventions** (`camelCase`, `PascalCase`, `snake_case`, `SCREAMING_SNAKE_CASE`, `kebab-case`, `dot.case`, `path/case`, etc.) alongside a **Vietnamese Diacritics & URL Slug Sanitizer** with custom separator and word/char statistics.
+- **🔒 Hash, HMAC & AES Crypto (`js/tools/hash-generator.js`)**: Merged *Hash Generator* + *HMAC & AES Crypto* into a 3-tab Cryptography Suite:
+  - **Tab 1 — Hash & File Checksum**: Real-time MD5, SHA-1, SHA-256, SHA-512 for text & drag-and-drop binary files, plus a hash verification comparator.
+  - **Tab 2 — HMAC Signature**: Web Crypto `HMAC-SHA256`, `SHA384`, `SHA512`, and `SHA1` in Hex, Base64, and Base64URL formats.
+  - **Tab 3 — AES-256-GCM Cipher**: Authenticated symmetric encryption & decryption using PBKDF2 (100,000 iterations, random 16-byte Salt & 12-byte IV).
+- **📋 JSON Formatter & Path Finder (`js/tools/json-formatter.js`)**: Merged *JSON Formatter* + *JSON Path Finder* into a unified JSON workspace. Format, validate, or minify JSON, then switch directly to the interactive **Tree View & Path Finder** (using the same JSON input without re-pasting) to search keys and click any node to copy its `$.json.path`, JS bracket path, or value.
+- **📋 Table & CSV/JSON/SQL Studio (`js/tools/table-generator.js`)**: Merged *Table Generator* + *CSV ↔ JSON / SQL Converter* into a 2-tab Data Table Studio combining the interactive spreadsheet GUI editor with the RFC 4180-compliant bidirectional **CSV/TSV ↔ JSON ↔ SQL INSERT** batch converter (with one-click *"Load into Visual Editor"* sync).
+- **🔐 Base64 Studio (Text & Image) (`js/tools/base64.js`)**: Merged *Base64 Encode/Decode* + *Image to Base64* into a 3-tab Base64 Studio: UTF-8 Text ↔ Base64 (with URL-Safe mode), Image Drag-and-Drop → Base64 (`Data URL`, `CSS background`, `HTML <img>`, `Markdown`), and Base64 → Image live preview & download.
+- **📐 JSON to TS & Schema (`js/tools/json-schema-generator.js`)**: Merged *JSON to TypeScript* + *JSON Schema Generator* so a single JSON payload simultaneously generates **TypeScript `interface` / `type` definitions** and **JSON Schema (Draft 2020-12 / Draft-07)** with a built-in **Live Schema Validator**.
+
+### Changed & Removed
+
+- **Removed 7 Redundant Tool Files**: Deleted `modern-id-generator.js`, `slugify.js`, `hmac-aes-crypto.js`, `json-path-finder.js`, `csv-json-converter.js`, `image-to-base64.js`, and `json-to-typescript.js` after merging 100% of their logic into the 7 suites above.
+- **Legacy Route Redirection (`js/app.js`)**: Added `LEGACY_HASH_ALIASES` routing map so existing bookmarks to old URL hashes (e.g., `#image-to-base64`, `#json-path-finder`, `#slugify-text-sanitizer`, `#json-to-typescript`, etc.) automatically open the corresponding consolidated tool.
+- **Version Tagging (`0.7.1`)**: Bumped `CURRENT_VERSION` to `0.7.1` across `js/app.js`, the 7 newly consolidated suites, and the 5 standalone v0.7 tools so all 12 new/upgraded tools retain the `✨ MỚI` badge.
+
+---
+
+## [0.7.0] - 2026-11-15
+
+### 🚀 58 Tools Expansion — 8 New DevOps, Security, Data & Frontend Tools
+
+Expanded DevTools Hub from 50 to 58 tools with 8 essential developer utilities across Network/DevOps, Web Security, Cryptography, Data Conversion, Database IDs, and Frontend CSS.
+
+### Added
+
+- **🌐 IPv4 Subnet Calculator**: Full IPv4/CIDR subnet calculator displaying Network Address, Broadcast Address, First/Last Usable Host range, Subnet Mask, Wildcard Mask, Total/Usable Host counts, IP Class & RFC Scope detection (Private RFC 1918, Public, Loopback, Link-Local, CGNAT), color-coded 32-bit binary visualization (Network vs Host bits), and an interactive **Subnet Splitter** to divide networks into smaller prefixes.
+- **🔐 CSP & Security Headers Builder**: Visual designer for `Content-Security-Policy` directives (`default-src`, `script-src`, `style-src`, `img-src`, `font-src`, `connect-src`, `frame-ancestors`, etc.) alongside essential HTTP security headers (`Strict-Transport-Security`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `CORS`). Includes real-time security auditing and 1-click export for **Nginx**, **Apache (`.htaccess`)**, **Vercel (`vercel.json`)**, **Cloudflare / Express.js**, and HTML `<meta>`.
+- **🔒 HMAC & AES Crypto**: Client-side cryptography playground powered by the native **Web Crypto API**. Features HMAC signature generation (`HMAC-SHA256`, `SHA384`, `SHA512`, `SHA1` in Hex, Base64, and Base64URL formats) and authenticated symmetric encryption/decryption using **AES-256-GCM** with `PBKDF2` (100,000 iterations, random 16-byte Salt & 12-byte IV).
+- **📋 CSV ↔ JSON / SQL Converter**: RFC 4180-compliant bidirectional converter between CSV/TSV, JSON arrays, and `INSERT INTO` SQL statements. Supports custom delimiters, automatic primitive type inference (numbers, booleans, nulls), JSON minification, and file download.
+- **⚙️ Docker Run ↔ Compose Converter**: Bidirectional converter transforming complex `docker run` CLI commands (ports, volumes, environment variables, restart policies, networks, user/workdir) into clean `docker-compose.yml` specifications and vice versa, complete with ready-to-use stack presets (PostgreSQL, Redis, Nginx, MySQL).
+- **🆔 ULID / UUID v7 / NanoID Generator & Inspector**: Cryptographically secure bulk generator for modern time-sortable database primary keys (**UUID v7**, **ULID**, **NanoID**, and **MongoDB ObjectId**) paired with a built-in **ID Timestamp Inspector** that extracts embedded creation timestamps down to the millisecond.
+- **🎨 CSS Clip-Path & Organic Blob Builder**: Interactive visual canvas with draggable polygon vertices for `clip-path: polygon(...)` (with Triangle, Rhombus, Hexagon, Octagon, Chevron, Speech Bubble, and Star presets) plus an 8-point `border-radius` Organic Blob generator.
+- **📁 MIME Types & Magic Bytes Reference**: Searchable reference of HTTP `Content-Type` headers, file extensions, and hexadecimal Magic Bytes signatures, featuring an offline **File Magic Byte Inspector** that reads the first 16 bytes of any dropped file in RAM to verify its true binary format.
+
+### Changed & Improved
+
+- **Version Auto-Tagging (`0.7.0`)**: Updated `CURRENT_VERSION` in `js/app.js` to `0.7.0` so all 8 newly added tools automatically display the `✨ MỚI` badge on the homepage grid and Command Palette.
+- **Tool Counter & Documentation**: Updated homepage counters, search placeholders, `README.md`, `SECURITY.md`, and `CONTRIBUTING.md` to reflect 58 tools.
+
+---
+
 ## [0.6.0] - 2026-09-27
 
 ### 🚀 50th Tool Milestone — 5 New Developer Tools & Bug Fixes
@@ -331,6 +382,8 @@ First public release of DevTools Hub — a collection of 15 developer tools runn
 
 ---
 
+[0.7.1]: https://github.com/gbao86/DevTools-Hub/compare/v0.7.0...v0.7.1
+[0.7.0]: https://github.com/gbao86/DevTools-Hub/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/gbao86/DevTools-Hub/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/gbao86/DevTools-Hub/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/gbao86/DevTools-Hub/compare/v0.3.1...v0.4.0
