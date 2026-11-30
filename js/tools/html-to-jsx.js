@@ -168,42 +168,39 @@ window.DevTools.push({
                 return 'style=' + convertStyleString(styleVal);
             });
 
-            // 3. Convert event handlers (onclick="..." -> onClick={...})
+            // 3. Self-close void elements BEFORE converting event handlers (so '=>' is not corrupted)
+            for (var v = 0; v < voidElements.length; v++) {
+                var tag = voidElements[v];
+                var reVoid = new RegExp('<(' + tag + ')(\\s[^>]*)?(?<!/)>', 'gi');
+                result = result.replace(reVoid, function(m, tagName, attrs) {
+                    tagsClosed++;
+                    return '<' + tagName + (attrs || '') + ' />';
+                });
+            }
+
+            // 4. Convert event handlers (onclick="..." -> onClick={...})
             result = result.replace(/\bon([a-z]+)\s*=\s*"([^"]*)"/gi, function(m, event, val) {
                 attrsChanged++;
                 var jsxEvent = 'on' + event.charAt(0).toUpperCase() + event.slice(1);
                 return jsxEvent + '={() => { ' + val + ' }}';
             });
 
-            // 4. Convert mapped attributes
+            // 5. Convert mapped attributes
             var attrKeys = Object.keys(attrMap);
             for (var i = 0; i < attrKeys.length; i++) {
                 var htmlAttr = attrKeys[i];
                 var jsxAttr = attrMap[htmlAttr];
-                var re = new RegExp('\\b' + htmlAttr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\s*=)', 'gi');
+                var escapedAttr = htmlAttr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                var re = new RegExp('\\b' + escapedAttr + '(\\s*=)', 'gi');
                 result = result.replace(re, function() {
                     attrsChanged++;
                     return jsxAttr + arguments[1];
                 });
-                // Handle boolean attributes without value (e.g., readonly, autofocus)
-                var reBool = new RegExp('(<[^>]*\\s)' + htmlAttr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\s|>|/>)', 'gi');
-                result = result.replace(reBool, function(m, before, after) {
-                    // Only if not already handled (no =)
-                    if (m.indexOf('=') === -1) {
-                        attrsChanged++;
-                        return before + jsxAttr + after;
-                    }
-                    return m;
-                });
-            }
-
-            // 5. Self-close void elements
-            for (var v = 0; v < voidElements.length; v++) {
-                var tag = voidElements[v];
-                var reVoid = new RegExp('<(' + tag + ')(\\s[^>]*)?' + '(?<!/)>', 'gi');
-                result = result.replace(reVoid, function(m, tagName, attrs) {
-                    tagsClosed++;
-                    return '<' + tagName + (attrs || '') + ' />';
+                // Handle boolean attributes without value (e.g., readonly, autofocus) inside opening tags
+                var reBool = new RegExp('(<[^>]*\\s)' + escapedAttr + '(?=\\s|>|/>)(?!\\s*=)', 'gi');
+                result = result.replace(reBool, function(m, before) {
+                    attrsChanged++;
+                    return before + jsxAttr;
                 });
             }
 

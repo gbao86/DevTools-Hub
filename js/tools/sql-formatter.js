@@ -86,11 +86,23 @@ const SqlFormatterTool = {
             const indentChar = ' '.repeat(parseInt(selIndent.value));
             const isUpper = chkUppercase.checked;
             
-            // Extract string literals to preserve them
+            // Extract string literals and SQL comments in a single pass
             const strings = [];
-            let processedSql = sql.replace(/'([^']*)'/g, (match) => {
-                strings.push(match);
-                return `__STR_${strings.length - 1}__`;
+            const lineComments = [];
+            const blockComments = [];
+            let processedSql = sql.replace(/'(?:''|[^'])*'|--[^\r\n]*|\/\*[\s\S]*?\*\//g, (match) => {
+                if (match.startsWith("'")) {
+                    strings.push(match);
+                    return `__STR_${strings.length - 1}__`;
+                }
+                if (match.startsWith('--')) {
+                    if (isMinify) return ' ';
+                    lineComments.push(match);
+                    return ` __LCMT_${lineComments.length - 1}__ `;
+                }
+                if (isMinify) return ' ';
+                blockComments.push(match);
+                return ` __BCMT_${blockComments.length - 1}__ `;
             });
 
             // Standardize spaces and newlines
@@ -150,8 +162,13 @@ const SqlFormatterTool = {
 
             let result = formattedLines.join('\n').replace(/\n\s*\n/g, '\n').trim();
 
-            // Restore strings
-            result = result.replace(/__STR_(\d+)__/g, (match, p1) => strings[p1]);
+            // Restore comments and strings
+            result = result
+                .replace(/__LCMT_(\d+)__/g, (match, p1) => lineComments[p1] + '\n')
+                .replace(/__BCMT_(\d+)__/g, (match, p1) => blockComments[p1])
+                .replace(/__STR_(\d+)__/g, (match, p1) => strings[p1])
+                .replace(/\n[ \t]*\n/g, '\n')
+                .trim();
 
             return result;
         };

@@ -55,7 +55,7 @@ window.DevTools.push({
                 }
                 
                 .svg-preview-box { border: 1px solid var(--border-color); border-radius: 8px; min-height: 240px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-bottom: 1rem; transition: background 0.2s ease; }
-                .svg-preview-box svg { max-width: 80%; max-height: 200px; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+                .svg-preview-box svg, .svg-preview-box img { max-width: 80%; max-height: 200px; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
                 .svg-preview-box.bg-grid {
                     background-color: var(--bg-tertiary);
                     background-image: linear-gradient(45deg, rgba(128,128,128,0.15) 25%, transparent 25%),
@@ -352,8 +352,14 @@ window.DevTools.push({
             return `/* UTF-8 Data URI */\n${encodedUtf8}\n\n/* Base64 Data URI */\n${b64}`;
         }
 
+        let previewObjectUrl = null;
+
         function updateOutputs() {
             const raw = inputEl.value;
+            if (previewObjectUrl) {
+                URL.revokeObjectURL(previewObjectUrl);
+                previewObjectUrl = null;
+            }
             if (!raw.trim()) {
                 optimizedSvg = '';
                 previewContainer.innerHTML = '<div style="color:var(--text-muted); font-size:var(--fs-sm);">Chưa có SVG để hiển thị</div>';
@@ -366,8 +372,14 @@ window.DevTools.push({
 
             optimizedSvg = cleanSvg(raw);
 
-            // Preview
-            previewContainer.innerHTML = optimizedSvg;
+            // Safe Preview via <img> Blob URL (blocks embedded SVG scripts / XSS)
+            const svgBlob = new Blob([optimizedSvg], { type: 'image/svg+xml;charset=utf-8' });
+            previewObjectUrl = URL.createObjectURL(svgBlob);
+            const previewImg = document.createElement('img');
+            previewImg.alt = 'SVG Preview';
+            previewImg.src = previewObjectUrl;
+            previewContainer.innerHTML = '';
+            previewContainer.appendChild(previewImg);
 
             // Stats
             const origBytes = new Blob([raw]).size;
@@ -488,8 +500,9 @@ window.DevTools.push({
             }
         });
 
-        // Listen for global / panel paste
-        container.addEventListener('paste', (e) => {
+        // Listen for panel-scoped paste (auto-cleaned when SPA replaces container.innerHTML)
+        const panelEl = container.querySelector('.tool-panel') || container;
+        panelEl.addEventListener('paste', (e) => {
             // Check if files in clipboard (e.g. copied from Figma or file explorer)
             if (e.clipboardData && e.clipboardData.files && e.clipboardData.files.length > 0) {
                 const file = e.clipboardData.files[0];

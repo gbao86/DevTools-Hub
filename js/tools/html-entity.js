@@ -99,13 +99,25 @@ window.DevTools.push({
             { char: '¢', name: '&cent;', num: '&#162;' }
         ];
 
-        // Populate reference grid
-        entityGrid.innerHTML = commonEntities.map(e => `
-            <div class="entity-card" data-val="${e.name}">
-                <span class="entity-char">${e.char}</span>
-                <span class="entity-code">${e.name}</span>
-            </div>
-        `).join('');
+        // Populate reference grid safely (preserve literal entity codes)
+        entityGrid.innerHTML = '';
+        commonEntities.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'entity-card';
+            card.setAttribute('data-val', item.name);
+
+            const charSpan = document.createElement('span');
+            charSpan.className = 'entity-char';
+            charSpan.textContent = item.char;
+
+            const codeSpan = document.createElement('span');
+            codeSpan.className = 'entity-code';
+            codeSpan.textContent = item.name;
+
+            card.appendChild(charSpan);
+            card.appendChild(codeSpan);
+            entityGrid.appendChild(card);
+        });
 
         entityGrid.addEventListener('click', (e) => {
             const card = e.target.closest('.entity-card');

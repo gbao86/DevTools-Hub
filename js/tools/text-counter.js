@@ -180,7 +180,7 @@ const TextCounter = {
                 return;
             }
 
-            const freq = {};
+            const freq = Object.create(null);
             matches.forEach(w => {
                 if (w.length > 0) {
                     freq[w] = (freq[w] || 0) + 1;
@@ -236,16 +236,16 @@ const TextCounter = {
                     result = text.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z\u00C0-\u024F\u1EA0-\u1EF9])/g, (m, p1, p2) => p1 + p2.toUpperCase());
                     break;
                 case 'camelcase':
-                    result = text.trim().split(/[\s\-_\W]+/g).filter(Boolean).map((w, i) => {
+                    result = (text.match(/[\p{L}\p{N}]+/gu) || []).map((w, i) => {
                         const lower = w.toLowerCase();
                         return i === 0 ? lower : lower.charAt(0).toUpperCase() + lower.slice(1);
                     }).join('');
                     break;
                 case 'snakecase':
-                    result = text.trim().split(/[\s\-_\W]+/g).filter(Boolean).map(w => w.toLowerCase()).join('_');
+                    result = (text.match(/[\p{L}\p{N}]+/gu) || []).map(w => w.toLowerCase()).join('_');
                     break;
                 case 'kebabcase':
-                    result = text.trim().split(/[\s\-_\W]+/g).filter(Boolean).map(w => w.toLowerCase()).join('-');
+                    result = (text.match(/[\p{L}\p{N}]+/gu) || []).map(w => w.toLowerCase()).join('-');
                     break;
             }
 

@@ -398,7 +398,9 @@ const CSSAnimationBuilder = {
                     isDragging = true;
                     state.selectedKeyframeId = kf.id;
                     updateKeyframePanel();
-                    renderKeyframes();
+                    DOM.kfMarkersContainer.querySelectorAll('.cab-kf-marker').forEach(m => {
+                        m.classList.toggle('selected', m.dataset.id === String(kf.id));
+                    });
                     
                     const moveHandler = (ev) => {
                         if(!isDragging) return;

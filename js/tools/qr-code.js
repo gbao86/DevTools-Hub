@@ -523,6 +523,11 @@
                 document.removeEventListener('paste', window._qrPasteHandler);
             }
             window._qrPasteHandler = (e) => {
+                if (!tabScan.isConnected) {
+                    document.removeEventListener('paste', window._qrPasteHandler);
+                    window._qrPasteHandler = null;
+                    return;
+                }
                 if (tabScan.style.display === 'none') return;
                 if (!e.clipboardData) return;
                 const items = e.clipboardData.items;

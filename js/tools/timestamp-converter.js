@@ -241,6 +241,11 @@ const TimestampConverter = {
 
         // 1. Live Ticker Functionality
         const updateLiveTimer = () => {
+            if (!liveSecEl.isConnected) {
+                clearInterval(container._tsTimer);
+                container._tsTimer = null;
+                return;
+            }
             const now = Date.now();
             liveSecEl.textContent = Math.floor(now / 1000);
             liveMsEl.textContent = now;

@@ -122,46 +122,61 @@ window.DevTools.push({
                 command: []
             };
 
+            const unknownValueFlags = new Set([
+                '-m', '--memory', '--memory-reservation', '--memory-swap', '--cpus', '--cpu-shares',
+                '--cpuset-cpus', '--entrypoint', '--platform', '--pull', '--log-driver', '--log-opt',
+                '--mount', '--cap-add', '--cap-drop', '--device', '--ulimit', '--shm-size', '--dns',
+                '--dns-search', '--ip', '--ip6', '--mac-address', '--pid', '--ipc', '--uts',
+                '--cgroup-parent', '--security-opt', '--tmpfs', '--health-cmd', '--health-interval',
+                '--health-timeout', '--health-retries', '--health-start-period', '--stop-signal',
+                '--stop-timeout', '--runtime', '--gpus', '--expose', '--link', '--volumes-from',
+                '--cidfile', '--group-add', '--domainname', '--isolation', '--storage-opt'
+            ]);
+
             while (idx < tokens.length) {
                 const t = tokens[idx];
                 if (!spec.image && t.startsWith('-')) {
-                    if (t === '-d' || t === '--detach' || t === '-it' || t === '-i' || t === '-t' || t === '--rm') {
+                    const eqPos = t.indexOf('=');
+                    const flag = eqPos !== -1 ? t.slice(0, eqPos) : t;
+                    const inlineVal = eqPos !== -1 ? t.slice(eqPos + 1) : null;
+                    const takeVal = () => {
+                        if (inlineVal !== null) { idx++; return inlineVal; }
+                        if (tokens[idx + 1] !== undefined) { const v = tokens[++idx]; idx++; return v; }
                         idx++;
-                    } else if (t === '--privileged') {
-                        spec.privileged = true;
+                        return null;
+                    };
+
+                    if (flag === '-d' || flag === '--detach' || flag === '-it' || flag === '-ti' || flag === '-i' || flag === '-t' || flag === '--rm' || flag === '--init' || flag === '--read-only') {
                         idx++;
-                    } else if (t === '--name' && tokens[idx + 1]) {
-                        spec.name = tokens[++idx]; idx++;
-                    } else if (t.startsWith('--name=')) {
-                        spec.name = t.slice(7); idx++;
-                    } else if ((t === '-p' || t === '--publish') && tokens[idx + 1]) {
-                        spec.ports.push(tokens[++idx]); idx++;
-                    } else if (t.startsWith('-p=')) {
-                        spec.ports.push(t.slice(3)); idx++;
-                    } else if ((t === '-e' || t === '--env') && tokens[idx + 1]) {
-                        spec.env.push(tokens[++idx]); idx++;
-                    } else if (t.startsWith('-e=')) {
-                        spec.env.push(t.slice(3)); idx++;
-                    } else if (t === '--env-file' && tokens[idx + 1]) {
-                        spec.envFiles.push(tokens[++idx]); idx++;
-                    } else if ((t === '-v' || t === '--volume') && tokens[idx + 1]) {
-                        spec.volumes.push(tokens[++idx]); idx++;
-                    } else if (t === '--restart' && tokens[idx + 1]) {
-                        spec.restart = tokens[++idx]; idx++;
-                    } else if (t.startsWith('--restart=')) {
-                        spec.restart = t.slice(10); idx++;
-                    } else if ((t === '--network' || t === '--net') && tokens[idx + 1]) {
-                        spec.network = tokens[++idx]; idx++;
-                    } else if ((t === '-w' || t === '--workdir') && tokens[idx + 1]) {
-                        spec.workdir = tokens[++idx]; idx++;
-                    } else if ((t === '-u' || t === '--user') && tokens[idx + 1]) {
-                        spec.user = tokens[++idx]; idx++;
-                    } else if ((t === '-h' || t === '--hostname') && tokens[idx + 1]) {
-                        spec.hostname = tokens[++idx]; idx++;
-                    } else if ((t === '-l' || t === '--label') && tokens[idx + 1]) {
-                        spec.labels.push(tokens[++idx]); idx++;
-                    } else if (t === '--add-host' && tokens[idx + 1]) {
-                        spec.extraHosts.push(tokens[++idx]); idx++;
+                    } else if (flag === '--privileged') {
+                        spec.privileged = inlineVal !== 'false';
+                        idx++;
+                    } else if (flag === '--name') {
+                        const v = takeVal(); if (v !== null) spec.name = v;
+                    } else if (flag === '-p' || flag === '--publish') {
+                        const v = takeVal(); if (v !== null) spec.ports.push(v);
+                    } else if (flag === '-e' || flag === '--env') {
+                        const v = takeVal(); if (v !== null) spec.env.push(v);
+                    } else if (flag === '--env-file') {
+                        const v = takeVal(); if (v !== null) spec.envFiles.push(v);
+                    } else if (flag === '-v' || flag === '--volume') {
+                        const v = takeVal(); if (v !== null) spec.volumes.push(v);
+                    } else if (flag === '--restart') {
+                        const v = takeVal(); if (v !== null) spec.restart = v;
+                    } else if (flag === '--network' || flag === '--net') {
+                        const v = takeVal(); if (v !== null) spec.network = v;
+                    } else if (flag === '-w' || flag === '--workdir') {
+                        const v = takeVal(); if (v !== null) spec.workdir = v;
+                    } else if (flag === '-u' || flag === '--user') {
+                        const v = takeVal(); if (v !== null) spec.user = v;
+                    } else if (flag === '-h' || flag === '--hostname') {
+                        const v = takeVal(); if (v !== null) spec.hostname = v;
+                    } else if (flag === '-l' || flag === '--label') {
+                        const v = takeVal(); if (v !== null) spec.labels.push(v);
+                    } else if (flag === '--add-host') {
+                        const v = takeVal(); if (v !== null) spec.extraHosts.push(v);
+                    } else if (unknownValueFlags.has(flag)) {
+                        takeVal();
                     } else {
                         idx++;
                     }
@@ -200,6 +215,10 @@ window.DevTools.push({
             if (spec.volumes.length > 0) {
                 yml += `    volumes:\n`;
                 spec.volumes.forEach(v => { yml += `      - ${v}\n`; });
+            }
+            if (spec.labels.length > 0) {
+                yml += `    labels:\n`;
+                spec.labels.forEach(l => { yml += `      - "${l}"\n`; });
             }
             if (spec.extraHosts.length > 0) {
                 yml += `    extra_hosts:\n`;

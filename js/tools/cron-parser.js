@@ -184,20 +184,29 @@ window.DevTools.push({
             for (let part of parts) {
                 if (part.includes('/')) {
                     const [base, step] = part.split('/');
-                    const numStep = parseInt(step);
+                    const numStep = parseInt(step, 10);
+                    if (!numStep || numStep <= 0) continue;
                     if (base === '*') {
                         if (val % numStep === 0) return true;
-                    } else if (val >= parseInt(base) && (val - parseInt(base)) % numStep === 0) {
-                        return true;
+                    } else if (base.includes('-')) {
+                        const [start, end] = base.split('-').map(n => parseInt(n, 10));
+                        if (val >= start && val <= end && (val - start) % numStep === 0) return true;
+                    } else {
+                        const start = parseInt(base, 10);
+                        if (val >= start && (val - start) % numStep === 0) return true;
                     }
                 } else if (part.includes('-')) {
-                    const [start, end] = part.split('-');
-                    if (val >= parseInt(start) && val <= parseInt(end)) return true;
+                    const [start, end] = part.split('-').map(n => parseInt(n, 10));
+                    if (val >= start && val <= end) return true;
                 } else {
-                    if (val === parseInt(part)) return true;
+                    if (val === parseInt(part, 10)) return true;
                 }
             }
             return false;
+        }
+
+        function matchDow(dow, fieldExpr) {
+            return matchField(dow, fieldExpr) || (dow === 0 && matchField(7, fieldExpr));
         }
 
         function isValidField(str, min, max) {
@@ -222,27 +231,43 @@ window.DevTools.push({
             currDate.setSeconds(0, 0); // start at next minute
             currDate.setMinutes(currDate.getMinutes() + 1);
 
-            // Safety limit to avoid infinite loops for impossible crons
+            const maxYear = currDate.getFullYear() + 10;
+            const bothDayRestricted = fields[2] !== '*' && fields[4] !== '*';
+
+            // Safety limit to avoid infinite loops for impossible crons (e.g. Feb 31)
             let loops = 0;
             const MAX_LOOPS = 100000;
 
-            while (dates.length < count && loops < MAX_LOOPS) {
+            while (dates.length < count && loops < MAX_LOOPS && currDate.getFullYear() <= maxYear) {
                 loops++;
-                
-                const min = currDate.getMinutes();
-                const hr = currDate.getHours();
-                const dom = currDate.getDate();
+
                 const mon = currDate.getMonth() + 1; // 1-12
+                if (!matchField(mon, fields[3])) {
+                    currDate.setMonth(currDate.getMonth() + 1, 1);
+                    currDate.setHours(0, 0, 0, 0);
+                    continue;
+                }
+
+                const dom = currDate.getDate();
                 const dow = currDate.getDay(); // 0-6
-                
-                if (matchField(mon, fields[3])) {
-                    if (matchField(dom, fields[2]) && matchField(dow, fields[4])) {
-                        if (matchField(hr, fields[1])) {
-                            if (matchField(min, fields[0])) {
-                                dates.push(new Date(currDate));
-                            }
-                        }
-                    }
+                const domOk = matchField(dom, fields[2]);
+                const dowOk = matchDow(dow, fields[4]);
+                const dayOk = bothDayRestricted ? (domOk || dowOk) : (domOk && dowOk);
+                if (!dayOk) {
+                    currDate.setDate(currDate.getDate() + 1);
+                    currDate.setHours(0, 0, 0, 0);
+                    continue;
+                }
+
+                const hr = currDate.getHours();
+                if (!matchField(hr, fields[1])) {
+                    currDate.setHours(currDate.getHours() + 1, 0, 0, 0);
+                    continue;
+                }
+
+                const min = currDate.getMinutes();
+                if (matchField(min, fields[0])) {
+                    dates.push(new Date(currDate));
                 }
                 currDate.setMinutes(currDate.getMinutes() + 1);
             }

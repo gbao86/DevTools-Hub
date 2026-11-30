@@ -325,7 +325,8 @@ window.DevTools.push({
                     badge.textContent = `❌ ${errs.length} lỗi không khớp`;
                     badge.style.color = 'var(--accent-danger)';
                     errEl.style.display = 'block';
-                    errEl.innerHTML = errs.join('<br>');
+                    errEl.style.whiteSpace = 'pre-line';
+                    errEl.textContent = errs.join('\n');
                 }
             } catch (e) {
                 badge.textContent = '❌ Lỗi cú pháp JSON kiểm thử';

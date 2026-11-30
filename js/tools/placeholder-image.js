@@ -99,13 +99,19 @@ const PlaceholderImageTool = {
             const bg = bgColor.value;
             const fg = textColor.value;
             const text = customText.value || `${w} × ${h}`;
+            const escapedText = String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
             
             // Calculate font size relative to image size
             const fontSize = Math.min(w * 0.15, h * 0.3, 100);
 
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
     <rect width="${w}" height="${h}" fill="${bg}"/>
-    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${fg}" font-family="sans-serif" font-weight="bold" font-size="${fontSize}px">${text}</text>
+    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${fg}" font-family="sans-serif" font-weight="bold" font-size="${fontSize}px">${escapedText}</text>
 </svg>`;
             
             currentSvgString = svg;

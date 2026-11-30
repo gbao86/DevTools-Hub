@@ -531,7 +531,7 @@ const ApiTesterTool = {
                 responseBodyRaw = text;
 
                 // Update UI
-                resStatus.innerHTML = `<span class="${getStatusClass(status)}">${status} ${statusText}</span>`;
+                resStatus.innerHTML = `<span class="${getStatusClass(status)}">${status} ${escapeHtml(statusText)}</span>`;
                 resTime.innerText = `${timeTaken} ms`;
                 resSize.innerText = formatBytes(size);
                 

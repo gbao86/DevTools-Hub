@@ -354,11 +354,11 @@ const UnicodeTableTool = {
             if (!row) return;
             const char = row.getAttribute('data-char');
             if (char) {
-                // If it's a control char less than 32, we don't really want to copy raw NUL. 
-                // But actualChar contains it. Let's just copy it anyway.
-                window.copyToClipboard(char, row);
-                const displayChar = row.querySelector('.char-cell, .grid-char').textContent;
-                window.showToast(`Copied "${displayChar}"`, 'success');
+                const displayEl = row.querySelector('.char-cell, .grid-char');
+                window.copyToClipboard(char);
+                if (displayEl) {
+                    window.showToast(`Copied "${displayEl.textContent}"`, 'success');
+                }
             }
         });
 

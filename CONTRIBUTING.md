@@ -70,7 +70,7 @@ window.DevTools.push({
     name: 'My New Tool',
     icon: '🚀',
     category: 'Formatter', // Formatter | Converter | Generator | Encoders | Tester | Reference | Web
-    version: '0.7.1',      // Match the current release version
+    version: '0.7.2',      // Match the current release version
     description: 'Clear, concise description in Vietnamese explaining what the tool does',
 
     render(container) {

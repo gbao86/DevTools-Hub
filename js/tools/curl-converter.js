@@ -288,29 +288,40 @@ const CurlConverter = {
                 return c;
             },
             'js-axios': (p) => {
-                let c = `const axios = require('axios');\n\nlet config = {\n  method: '${p.method.toLowerCase()}',\n  maxBodyLength: Infinity,\n  url: '${p.url}',\n`;
-                
                 const h = {...p.headers};
                 if (p.auth) h['Authorization'] = `Basic ${btoa(unescape(encodeURIComponent(p.auth)))}`;
                 if (p.cookies) h['Cookie'] = p.cookies;
-                
-                if (Object.keys(h).length > 0) {
-                    c += `  headers: { \n`;
-                    for (const [k, v] of Object.entries(h)) {
+
+                let c = `const axios = require('axios');\n`;
+                if (p.formData.length > 0) {
+                    c += `const FormData = require('form-data');\nlet data = new FormData();\n`;
+                    p.formData.forEach(f => c += `data.append('${f.key}', '${f.value}');\n`);
+                    c += `\n`;
+                } else if (p.data) {
+                    c += `let data = '${p.data.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}';\n\n`;
+                } else {
+                    c += `\n`;
+                }
+
+                c += `let config = {\n  method: '${p.method.toLowerCase()}',\n  maxBodyLength: Infinity,\n  url: '${p.url}',\n`;
+
+                const headerEntries = Object.entries(h);
+                if (headerEntries.length > 0 || p.formData.length > 0) {
+                    c += `  headers: {\n`;
+                    for (const [k, v] of headerEntries) {
                         if (k === 'Authorization' && p.auth) c += `    '${k}': 'Basic ' + Buffer.from('${p.auth}').toString('base64'),\n`;
                         else c += `    '${k}': '${v}',\n`;
                     }
+                    if (p.formData.length > 0) {
+                        c += `    ...data.getHeaders()\n`;
+                    }
                     c += `  },\n`;
                 }
-                
-                if (p.formData.length > 0) {
-                    c = `const axios = require('axios');\nconst FormData = require('form-data');\nlet data = new FormData();\n`;
-                    p.formData.forEach(f => c += `data.append('${f.key}', '${f.value}');\n`);
-                    c += `\nlet config = {\n  method: '${p.method.toLowerCase()}',\n  maxBodyLength: Infinity,\n  url: '${p.url}',\n  headers: { \n    ...data.getHeaders()\n  },\n  data : data\n`;
-                } else if (p.data) {
-                    c = `const axios = require('axios');\nlet data = '${p.data.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'\n\n` + c;
-                    c += `  data : data,\n`;
+
+                if (p.formData.length > 0 || p.data) {
+                    c += `  data: data,\n`;
                 }
+
                 c += `};\n\naxios.request(config)\n.then((response) => {\n  console.log(JSON.stringify(response.data));\n})\n.catch((error) => {\n  console.log(error);\n});`;
                 return c;
             },
@@ -418,28 +429,48 @@ const CurlConverter = {
             return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
-        // Simple syntax highlighting
+        // Single-pass syntax highlighting (avoids corrupting HTML tags)
         function highlightSyntax(code, lang) {
-            code = escapeHtml(code);
+            let tokenRegex = null;
             if (lang === 'js-fetch' || lang === 'js-axios') {
-                return code
-                    .replace(/(const|let|var|function|return|new|async|await|if|else|for|while)\b/g, '<span class="syntax-keyword">$1</span>')
-                    .replace(/('[^']*'|"[^"]*"|`[^`]*`)/g, '<span class="syntax-string">$1</span>')
-                    .replace(/\b(fetch|console\.log|console\.error|require|then|catch)\b/g, '<span class="syntax-function">$1</span>');
+                tokenRegex = /('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|new|async|await|if|else|for|while)\b|\b(fetch|console\.log|console\.error|require|then|catch)\b/g;
             } else if (lang === 'py-requests') {
-                return code
-                    .replace(/(import|def|return|if|else|for|while|True|False|None)\b/g, '<span class="syntax-keyword">$1</span>')
-                    .replace(/('[^']*'|"[^"]*")/g, '<span class="syntax-string">$1</span>')
-                    .replace(/\b(requests|print)\b/g, '<span class="syntax-function">$1</span>');
+                tokenRegex = /('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|\b(import|def|return|if|else|for|while|True|False|None)\b|\b(requests|print)\b/g;
+            } else {
+                return escapeHtml(code);
             }
-            return code;
+
+            let out = '';
+            let lastIdx = 0;
+            let match;
+            while ((match = tokenRegex.exec(code)) !== null) {
+                if (match.index > lastIdx) {
+                    out += escapeHtml(code.slice(lastIdx, match.index));
+                }
+                const escaped = escapeHtml(match[0]);
+                if (match[1] !== undefined) {
+                    out += `<span class="syntax-string">${escaped}</span>`;
+                } else if (match[2] !== undefined) {
+                    out += `<span class="syntax-keyword">${escaped}</span>`;
+                } else if (match[3] !== undefined) {
+                    out += `<span class="syntax-function">${escaped}</span>`;
+                }
+                lastIdx = tokenRegex.lastIndex;
+            }
+            if (lastIdx < code.length) {
+                out += escapeHtml(code.slice(lastIdx));
+            }
+            return out;
         }
+
+        let lastGeneratedCode = '';
 
         function updateUI() {
             const curlStr = inputEl.value.trim();
             if (!curlStr) {
                 parsedInfoEl.innerHTML = '<div class="empty-state">Enter a valid cURL command to see parsed details.</div>';
                 outputEl.innerHTML = '';
+                lastGeneratedCode = '';
                 return;
             }
 
@@ -447,6 +478,7 @@ const CurlConverter = {
             if (!parsed) {
                 parsedInfoEl.innerHTML = '<div class="empty-state" style="color: var(--accent-danger);">Invalid cURL command. Make sure it starts with "curl ".</div>';
                 outputEl.innerHTML = '';
+                lastGeneratedCode = '';
                 return;
             }
 
@@ -486,6 +518,7 @@ const CurlConverter = {
         function generateCode() {
             if (!lastParsed) return;
             const code = generators[currentTarget](lastParsed);
+            lastGeneratedCode = code;
             outputEl.innerHTML = highlightSyntax(code, currentTarget);
         }
 
@@ -514,8 +547,9 @@ const CurlConverter = {
         });
 
         copyBtn.addEventListener('click', () => {
-            if (outputEl.innerText) {
-                window.copyToClipboard(outputEl.innerText, copyBtn);
+            const textToCopy = lastGeneratedCode || outputEl.textContent;
+            if (textToCopy) {
+                window.copyToClipboard(textToCopy, copyBtn);
             }
         });
     }

@@ -650,32 +650,24 @@ const FlexboxPlaygroundTool = {
                 });
             });
 
-            // Gap Slider
+            // Gap Slider (update live without destroying controlsPanel DOM)
             const gapRange = container.querySelector('#gap-range');
             const gapNum = container.querySelector('#gap-number');
+            const gapValLabel = container.querySelector('#gap-val');
             if (gapRange && gapNum) {
-                const updateGap = (val) => {
+                const updateGap = (val, source) => {
                     state.container.gap = val;
-                    updateView();
+                    if (source !== gapRange) gapRange.value = val;
+                    if (source !== gapNum) gapNum.value = val;
+                    if (gapValLabel) gapValLabel.textContent = `${val}px`;
+                    const previewContainer = container.querySelector('#fbp-preview');
+                    if (previewContainer) previewContainer.style.gap = val + 'px';
+                    const codeBlock = container.querySelector('#fbp-code-output');
+                    if (codeBlock) codeBlock.textContent = generateCSS();
                 };
-                gapRange.addEventListener('input', (e) => updateGap(e.target.value));
-                gapNum.addEventListener('input', (e) => updateGap(e.target.value));
+                gapRange.addEventListener('input', (e) => updateGap(e.target.value, gapRange));
+                gapNum.addEventListener('input', (e) => updateGap(e.target.value, gapNum));
             }
-
-            // Presets
-            const presetBtns = container.querySelectorAll('.preset-btn');
-            presetBtns.forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    const presetName = e.target.dataset.preset;
-                    if (presets[presetName]) {
-                        state.container = JSON.parse(JSON.stringify(presets[presetName].container));
-                        state.items = JSON.parse(JSON.stringify(presets[presetName].items));
-                        state.nextId = Math.max(...state.items.map(i => i.id)) + 1;
-                        state.activeItemId = null;
-                        updateView();
-                    }
-                });
-            });
 
             // Add Item
             const btnAdd = container.querySelector('#btn-add-item');
@@ -786,6 +778,20 @@ const FlexboxPlaygroundTool = {
                 </div>
             </div>
         `;
+
+        // Bind Presets once (header bar is never re-rendered by updateView)
+        container.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const presetName = e.target.dataset.preset;
+                if (presets[presetName]) {
+                    state.container = JSON.parse(JSON.stringify(presets[presetName].container));
+                    state.items = JSON.parse(JSON.stringify(presets[presetName].items));
+                    state.nextId = Math.max(...state.items.map(i => i.id)) + 1;
+                    state.activeItemId = null;
+                    updateView();
+                }
+            });
+        });
 
         container.querySelector('#btn-copy-css').addEventListener('click', (e) => {
             const css = generateCSS();

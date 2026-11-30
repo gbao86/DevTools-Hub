@@ -421,12 +421,12 @@ console.log('Result:', calculateSum(10, 20));
             while (
                 i < lines.length &&
                 lines[i].trim() !== '' &&
-                !lines[i].trim().startsWith('#') &&
+                !/^(#{1,6})\s+(.+)$/.test(lines[i]) &&
                 !lines[i].trim().startsWith('>') &&
                 !/^(?:---|\*\*\*|___)\s*$/.test(lines[i].trim()) &&
                 !/^\s*[-*+]\s+/.test(lines[i]) &&
                 !/^\s*\d+\.\s+/.test(lines[i]) &&
-                !lines[i].trim().startsWith('___FENCED_CODE_')
+                !(lines[i].trim().startsWith('___FENCED_CODE_') && lines[i].trim().endsWith('___'))
             ) {
                 paragraphLines.push(lines[i]);
                 i++;
@@ -439,6 +439,8 @@ console.log('Result:', calculateSum(10, 20));
                     this.appendInlineNodes(p, pl);
                 });
                 fragment.appendChild(p);
+            } else {
+                i++;
             }
         }
 

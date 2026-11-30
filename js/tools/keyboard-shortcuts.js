@@ -294,7 +294,7 @@ const KeyboardShortcuts = {
                 
                 <div class="kb-controls tool-row" style="margin-bottom: var(--space-md); gap: var(--space-md); align-items: center; justify-content: space-between;">
                     <div class="tool-group" style="flex: 1; margin: 0;">
-                        <input type="text" class="tool-input kb-search-input" placeholder="Tìm kiếm phím tắt, chức năng..." value="${this.state.searchQuery}">
+                        <input type="text" class="tool-input kb-search-input" placeholder="Tìm kiếm phím tắt, chức năng..." value="${this.escapeHtml(this.state.searchQuery)}">
                     </div>
                     
                     <div class="kb-os-toggle" style="display: flex; gap: var(--space-sm); background: var(--bg-tertiary); padding: 4px; border-radius: var(--radius-md);">
@@ -321,6 +321,15 @@ const KeyboardShortcuts = {
         `;
 
         this.bindEvents(container);
+    },
+
+    escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     },
 
     renderContent() {
@@ -368,7 +377,7 @@ const KeyboardShortcuts = {
         });
 
         if (results.length === 0) {
-            return `<div class="tool-info" style="text-align: center; padding: var(--space-lg);">Không tìm thấy phím tắt nào phù hợp với "${this.state.searchQuery}"</div>`;
+            return `<div class="tool-info" style="text-align: center; padding: var(--space-lg);">Không tìm thấy phím tắt nào phù hợp với "${this.escapeHtml(this.state.searchQuery)}"</div>`;
         }
 
         return `

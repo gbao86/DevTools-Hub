@@ -176,11 +176,24 @@ window.DevTools.push({
 
         function showStatus(ok, msg) {
             statusEl.style.display = 'block';
+            statusEl.innerHTML = '';
+            const box = document.createElement('div');
             if (ok) {
-                statusEl.innerHTML = `<div style="padding:8px 12px; border-radius:6px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); color:var(--accent-success); font-size:var(--fs-xs);">✅ <strong>JSON Hợp lệ:</strong> ${msg}</div>`;
+                box.style.cssText = 'padding:8px 12px; border-radius:6px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); color:var(--accent-success); font-size:var(--fs-xs);';
+                box.appendChild(document.createTextNode('✅ '));
+                const strong = document.createElement('strong');
+                strong.textContent = 'JSON Hợp lệ: ';
+                box.appendChild(strong);
+                box.appendChild(document.createTextNode(String(msg ?? '')));
             } else {
-                statusEl.innerHTML = `<div style="padding:8px 12px; border-radius:6px; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.3); color:var(--accent-danger); font-size:var(--fs-xs); font-family:var(--font-mono);">❌ <strong>Lỗi cú pháp JSON:</strong> ${msg}</div>`;
+                box.style.cssText = 'padding:8px 12px; border-radius:6px; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.3); color:var(--accent-danger); font-size:var(--fs-xs); font-family:var(--font-mono);';
+                box.appendChild(document.createTextNode('❌ '));
+                const strong = document.createElement('strong');
+                strong.textContent = 'Lỗi cú pháp JSON: ';
+                box.appendChild(strong);
+                box.appendChild(document.createTextNode(String(msg ?? '')));
             }
+            statusEl.appendChild(box);
         }
 
         function buildTreeDom(val, keyLabel, path, isRoot = false) {

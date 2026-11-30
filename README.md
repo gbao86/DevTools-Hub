@@ -4,7 +4,7 @@
 
 # All your dev tools. One tab. Zero BS.
 
-### No servers. No sign-ups. No ads. Just 51 tools that work *instantly*.
+### No servers. No sign-ups. No ads. Just 52 tools that work *instantly*.
 
 <br/>
 
@@ -16,7 +16,7 @@
 [![Made with JS](https://img.shields.io/badge/Made_with-JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![100% Offline](https://img.shields.io/badge/100%25-Offline-10b981?style=flat-square)](#-privacy--security)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-ZERO-ef4444?style=flat-square)](#-tech-stack)
-[![51 Tools](https://img.shields.io/badge/Tools-51-a855f7?style=flat-square)](#-the-toolbox)
+[![52 Tools](https://img.shields.io/badge/Tools-52-a855f7?style=flat-square)](#-the-toolbox)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-22c55e?style=flat-square)](CONTRIBUTING.md)
 
 <br/>
@@ -74,7 +74,7 @@ Pure HTML/CSS/JS. No React, no build step, no `node_modules` black hole.
 
 ---
 
-## 🛠️ The Toolbox — 51 Tools, 8 Categories
+## 🛠️ The Toolbox — 52 Tools, 8 Categories
 
 <details open>
 <summary><b>🔐 Encode / Decode</b> — 5 tools</summary>
@@ -145,7 +145,7 @@ Pure HTML/CSS/JS. No React, no build step, no `node_modules` black hole.
 </details>
 
 <details>
-<summary><b>🔤 Text</b> — 4 tools</summary>
+<summary><b>🔤 Text</b> — 5 tools</summary>
 <br/>
 
 | Tool | What it does |
@@ -154,6 +154,7 @@ Pure HTML/CSS/JS. No React, no build step, no `node_modules` black hole.
 | 🔍 **Diff Checker** | LCS‑based side‑by‑side comparison |
 | 🔢 **Text Counter** | Words, characters, sentences, paragraphs |
 | 📝 **String Case & Slugify** | ✨ 13 naming conventions (camelCase, snake_case, etc.) + Vietnamese URL Slug & Text Sanitizer |
+| 🤖 **AI Context & Secret Redactor** | 🆕 Reversible offline API Key/PII scrubber (Unmask), LLM Token/Cost Estimator & MCP Tool Schema Builder |
 
 </details>
 
@@ -239,7 +240,8 @@ DevTools-Hub/
 ├── js/
 │   ├── app.js                 # Controller, command palette, routing
 │   ├── effects.js             # Spotlight glow, stagger observer, counters
-│   └── tools/                 # 51 self-contained, drop-in tool modules
+│   └── tools/                 # 52 self-contained, drop-in tool modules
+│       ├── ai-context-studio.js       # AI Context & Secret Redactor Studio (NEW)
 │       ├── json-formatter.js          # JSON Formatter & Path Finder Suite
 │       ├── base64.js                  # Base64 Studio (Text & Image)
 │       ├── hash-generator.js          # Hash, HMAC & AES Crypto Suite

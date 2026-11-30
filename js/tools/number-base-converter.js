@@ -133,12 +133,12 @@ const NumberBaseConverter = {
             }
 
             try {
-                const prefix = isNegative ? '-' : '';
                 let bigVal;
-                if (base === 10) bigVal = BigInt(prefix + clean);
-                else if (base === 2) bigVal = BigInt(prefix + '0b' + clean);
-                else if (base === 8) bigVal = BigInt(prefix + '0o' + clean);
-                else if (base === 16) bigVal = BigInt(prefix + '0x' + clean);
+                if (base === 10) bigVal = BigInt(clean);
+                else if (base === 2) bigVal = BigInt('0b' + clean);
+                else if (base === 8) bigVal = BigInt('0o' + clean);
+                else if (base === 16) bigVal = BigInt('0x' + clean);
+                if (isNegative) bigVal = -bigVal;
 
                 return { valid: true, value: bigVal };
             } catch (e) {

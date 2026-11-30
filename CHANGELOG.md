@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.7.2] - 2026-11-30
+
+### 🤖 New AI Developer Tool (#52) & Comprehensive Security / Stability Audit (31 Critical & High Fixes)
+
+Added **AI Context & Secret Redactor Studio** (bringing DevTools Hub to **52 tools**) tailored for modern LLM/Agentic workflows, and resolved **6 Critical** and **25 High** bugs discovered during a full codebase audit of all 51 existing tools.
+
+### Added
+
+- **🤖 AI Context & Secret Redactor (`js/tools/ai-context-studio.js`)**: A 100% offline, 3-tab AI engineering studio running strictly in browser RAM:
+  - **Tab 1 — Reversible Secret & PII Scrubber**: Detects and redacts API keys (OpenAI, Anthropic, Google, GitHub, AWS, Stripe, Slack, Bearer), JWTs, Private Keys, DB connection URLs, emails, IPv4 addresses, and Vietnamese phone numbers into consistent placeholders (`<API_KEY_1>`, `<DB_URL_1>`, `<EMAIL_1>`), with 1-click local **Unmask** to restore real values in AI responses.
+  - **Tab 2 — LLM Token, Cost & Context Compactor**: Estimates tokens across ASCII/code and Vietnamese/Unicode text, tracks context window usage and Input/Cached/Output cost across 2026–2027 models (Gemini 2.5 Pro/Flash, Claude 4 Sonnet, GPT-5/o3, DeepSeek V3/R1, Custom), and compacts repetitive logs or JSON payloads with token savings metrics.
+  - **Tab 3 — MCP & Tool-Calling Schema Builder**: Visual builder and JSON-sample inferrer that outputs **MCP (JSON-RPC 2.0 `tools/list`)**, **OpenAI**, **Anthropic**, and **Google Gemini** tool schemas along with system-prompt token overhead estimation.
+- **Icon Library (`js/app.js`)**: Added dedicated SVG icon mapping for `🤖` and bumped `CURRENT_VERSION` to `0.7.2` so the new tool automatically receives the `✨ MỚI` badge.
+
+### Fixed (6 Critical + 25 High Bugs)
+
+- **🔴 Critical Fixes:**
+  - **Hash Generator (`js/tools/hash-generator.js`)**: Fixed 7 incorrect MD5 T-table constants and 14 Round-3 message-word indices in `calculateMD5` so MD5 digests match RFC 1321 for all inputs.
+  - **Markdown Preview (`js/tools/markdown-preview.js`)**: Fixed an infinite loop that froze the browser tab when typing `#`, `#hashtag`, or incomplete fenced-code placeholders.
+  - **MIME Types & Magic Bytes (`js/tools/mime-magic-bytes.js`)**: Fixed infinite click recursion (`RangeError`) on `#mime-dropzone` caused by `#mime-file-input` bubbling clicks back to its parent.
+  - **cURL Converter (`js/tools/curl-converter.js`)**: Rewrote `highlightSyntax` as a single-pass tokenizer so `<span>` attributes are no longer corrupted by string-matching regexes, and preserved raw generated code for clipboard copy.
+  - **SVG Optimizer & Converter (`js/tools/svg-optimizer-converter.js`)**: Eliminated direct XSS in live preview by rendering SVGs inside an `<img>` Blob URL instead of `previewContainer.innerHTML`.
+  - **Keyboard Shortcuts (`js/tools/keyboard-shortcuts.js`)**: Eliminated immediate DOM XSS in empty search results and attribute-breakout XSS in the search input value via `escapeHtml()`.
+
+- **🟠 High Fixes:**
+  - **XSS & HTML Safety**: Escaped untrusted error messages in `json-formatter.js`, `customText` XML in `placeholder-image.js`, JSON key validation errors in `json-schema-generator.js`, and remote `response.statusText` in `api-tester.js`.
+  - **SPA Resource Leaks**: Self-cleaned `setInterval` in `timestamp-converter.js`, global `document` `paste` listener in `qr-code.js`, and scoped `paste` listener to `.tool-panel` in `svg-optimizer-converter.js`.
+  - **Algorithm & Parser Accuracy**: Fixed `cron-parser.js` (`range/step` upper bounds, Sunday `7`, and month/day/hour jumping for monthly/yearly crons), negative binary/octal/hex `BigInt` parsing in `number-base-converter.js`, SQL `--` comment preservation in `sql-formatter.js`, `js-axios` duplicate `require` & `-F` header preservation in `curl-converter.js`, Docker `--label` output / `--flag=value` / unknown value-taking flags in `docker-converter.js`, boolean attributes & void-element ordering in `html-to-jsx.js`, and Unicode Vietnamese case conversion + `Object.create(null)` prototype safety in `text-counter.js`.
+  - **UI & DOM Stability**: Fixed literal entity rendering/copying in `html-entity.js`, exponential `.preset-btn` listener duplication and live `#gap-range` input destruction in `flexbox-playground.js`, detached keyframe drag marker in `css-animation-builder.js`, and `<tr>` destruction on copy in `unicode-table.js`.
+
+---
+
 ## [0.7.1] - 2026-11-15
 
 ### 🧩 All-in-One Tool Suite Consolidation (58 → 51 High-Density Tools)

@@ -210,7 +210,9 @@ window.DevTools.push({
             if (el) window.copyToClipboard?.(el.dataset.copy, el);
         });
 
-        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('click', (e) => {
+            if (e.target !== fileInput) fileInput.click();
+        });
         fileInput.addEventListener('change', () => {
             if (fileInput.files[0]) inspectFile(fileInput.files[0]);
         });
