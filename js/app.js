@@ -581,7 +581,15 @@
             item.classList.remove('active');
         });
 
-        document.title = 'DevTools Hub - Công cụ Dev miễn phí';
+        document.title = 'DevTools Hub - 52 Công cụ Dev miễn phí, 100% Offline';
+        updateMetaDescription('DevTools Hub - Bộ 52 công cụ phát triển web miễn phí, chạy 100% offline trên trình duyệt. JSON Formatter, Base64, Regex Tester, JWT Decoder, Hash Generator, QR Code, SQL Formatter và nhiều hơn nữa.');
+    }
+
+    function updateMetaDescription(text) {
+        const meta = document.querySelector('meta[name="description"]');
+        if (meta && text) {
+            meta.setAttribute('content', text);
+        }
     }
 
     // --- Show a Tool ---
@@ -619,8 +627,11 @@
             item.classList.toggle('active', item.dataset.tool === slug);
         });
 
-        // Update title
+        // Update title & meta description
         document.title = `${tool.name} - DevTools Hub`;
+        if (tool.description) {
+            updateMetaDescription(`${tool.name}: ${tool.description} — Miễn phí, 100% offline trên DevTools Hub.`);
+        }
 
         // Scroll to top
         window.scrollTo(0, 0);
